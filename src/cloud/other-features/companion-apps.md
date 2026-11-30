@@ -14,7 +14,7 @@ The app also uses Home Assistant Link to send location and sensor updates. For t
 
 ## Reaching Home Assistant away from home
 
-On your home network, the app connects to Home Assistant through its internal URL. Away from home, it connects through your remote address. To find your remote address, go to **Settings** > **Home Assistant Cloud**, and under **Cloud features**, select **Remote access**.
+On your home network, the app connects to Home Assistant through its internal URL. Away from home, it connects through your remote address. To find your remote address, go to **Settings** > **Home Assistant Link**, and under **Home Assistant Link features**, select **Remote access**.
 
 Set the app to connect through Home Assistant Link:
 
