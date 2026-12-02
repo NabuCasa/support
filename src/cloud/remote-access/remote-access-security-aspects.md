@@ -31,6 +31,10 @@ Two tips can make brute forcing practically impossible:
 1. **Use a strong password** filled with mixed characters and symbols (you can [generate one on this website](https://bitwarden.com/password-generator/#password-generator)).   
 2. **Set up [two-factor authentication](https://my.home-assistant.io/create-link/?redirect=profile_security)** in Home Assistant for all user accounts.
 
+### Limiting remote access to your own devices
+
+Your remote access URL is listed in public certificate logs, so bots can find your login page. From Home Assistant 2026.12, you can require a client certificate for remote access. Only devices with one of your certificates can then reach the login page. This option is for users who are comfortable managing their own certificates. For the setup steps, see [Requiring client certificates for remote access](/hc/en-us/articles/41116353548829/).
+
 ## Insecure versions
 
 In the rare instances when Home Assistant versions are known to have security issues, we block their connection with Home Assistant Link’s remote access feature. This helps in securing your Home Assistant instance.
@@ -49,5 +53,6 @@ We always recommend keeping your Home Assistant system up-to-date. Also, it's im
 
 ## Related topics
 
+- [Requiring client certificates for remote access](/hc/en-us/articles/41116353548829/)
 - [Enabling remote access to Home Assistant](/hc/en-us/articles/26474279202973/)
 - [Remote access - deep dive](/hc/en-us/articles/25619268678557/)
