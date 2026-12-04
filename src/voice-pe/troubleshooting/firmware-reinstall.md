@@ -12,28 +12,30 @@ It is not usually necessary to reinstall the firmware. Only follow this procedur
 
 {% steps %}
 {% step "Connecting the device to your computer" %}
-{% image "/static/img/voice-pe/voice_esp_connect_usb.png" "Screenshot showing USB device list" %}
+{% image "/static/img/voice-pe/voice_installer_start.png" "Web installer page with the Install firmware button, the version it installs, and the Other versions section with a Version dropdown menu" %}
 {% stepContent %}
 
    1. Take a USB-C cable and connect the device to your computer.
-   2. Open the ESPHome [web installer page for Home Assistant Voice Preview Edition](https://esphome.github.io/home-assistant-voice-pe/).
+   2. Open the [web installer page for Home Assistant Voice Preview Edition](https://firmware.nabucasa.com/install/voice-pe/).
       - **Info**: The web installer page is a tool that allows you to install firmware to your device.
-   3. On the web installer page, select **Connect** and select the device from the list of USB devices.
-   4. Select **Connect** again.
+   3. To install a version other than the latest, open **Other versions** and select it from the **Version** dropdown menu.
+   4. Select **Install firmware**.
+   5. In the list of serial ports that your browser shows, select the device, then select **Connect**.
 
 {% endstepContent %}
 {% endstep %}
 
 {% step "Installing the firmware" %}
-{% image "/static/img/voice-pe/voice_esp_install.png" "Screenshot showing installation wizard" %}
+{% image "/static/img/voice-pe/voice_installer_connected.png" "Installer dialog connected to the device, which runs version 2026.9.1. It offers Connect to Wi-Fi, Logs & Console, and Erase User Data, but no update." %}
 {% stepContent %}
 
-   1. Select **Install** and follow the wizard.
-   2. When prompted, enter the credentials to your Wi-Fi network.
-      - If you have different SSIDs (Wi-Fi network names) for the 2.4 GHz and the 5 GHz Wi-Fi networks, make sure you use the credentials for the 2.4 GHz network, as the device cannot connect to 5 GHz Wi-Fi networks.
-   3. Congratulations! You have successfully reinstalled the firmware.
+   1. The installer dialog shows the firmware version on the device. Select the option to update the firmware.
+      - If the dialog doesn't offer an update, the device already runs the version you selected. To install it again, [reinstall the firmware from bootloader mode](/hc/en-us/articles/25800285426589).
+   2. In the **Confirm Installation** dialog, select **Install**.
+   3. The installation takes about 2 minutes. Keep the installer page visible, so the installation doesn't slow down.
+   4. When the installer shows **Installation complete!**, select **Next**.
+      - **Result**: The device keeps its Wi-Fi settings and reconnects to Home Assistant with the new firmware.
       - **Troubleshooting**: If the reinstallation was not successful, try to [reinstall the firmware from bootloader mode](/hc/en-us/articles/25800285426589).
-   4. To add the device to Home Assistant, follow the [Getting started](/hc/en-us/articles/25918770371229) steps.
 
 {% endstepContent %}
 {% endstep %}
@@ -41,6 +43,6 @@ It is not usually necessary to reinstall the firmware. Only follow this procedur
 
 ## Related topics
 
-- [ESPHome web installer page for Home Assistant Voice Preview Edition](https://esphome.github.io/home-assistant-voice-pe/)
+- [Web installer page for Home Assistant Voice Preview Edition](https://firmware.nabucasa.com/install/voice-pe/)
 - [Reinstall the firmware from bootloader mode](/hc/en-us/articles/25800285426589)
 - [Getting started with Home Assistant Voice Preview Edition](/hc/en-us/articles/25918770371229)

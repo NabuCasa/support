@@ -83,11 +83,11 @@ The first time it starts, the Voice Support app downloads a speech model of abou
 ## Turning off next-generation voice
 
 1. Go to [**Settings** > **System** > **Labs**](https://my.home-assistant.io/redirect/labs/).
-2. Turn off **Next-generation voice**.
+2. On the **Next-generation voice** card, select **Disable**.
    - **Home Assistant OS**: Home Assistant removes the Voice support integration. It backs up the Voice Support app it installed, then uninstalls it.
    - **Home Assistant Container**, or if you installed the app yourself: Home Assistant leaves the app in place. Remove the integration, then uninstall the app or stop its container.
 
-To go back to the stable firmware, refer to [Updating Home Assistant Voice Preview Edition](/hc/en-us/articles/25800097313053).
+Turn off next-generation voice before you go back to the stable firmware. With the stable firmware and next-generation voice turned on, commands become slow and less reliable. To go back to the stable firmware, refer to [Updating Home Assistant Voice Preview Edition](/hc/en-us/articles/25800097313053).
 
 ## Troubleshooting
 

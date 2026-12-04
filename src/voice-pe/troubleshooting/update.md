@@ -37,7 +37,11 @@ Unless you have a good reason, don’t take control of the device in the **ESPHo
 
 ## Going back to the stable firmware
 
-To stop receiving beta firmware, turn off the **Beta firmware** switch on the device page.
+To stop receiving beta firmware, turn off the **Beta firmware** switch on the device page. The firmware update entity then shows the latest stable version as **Latest version**. It doesn't offer to install a stable version that's older than the installed beta, so the device keeps the beta firmware.
+
+To go back to the stable firmware right away, [reinstall the firmware](/hc/en-us/articles/25800241218717) with the web installer. The web installer installs the latest stable firmware.
+
+If you use [next-generation voice](/hc/en-us/articles/41186489737629), turn it off before you go back to the stable firmware. Otherwise, commands become slow and less reliable.
 
 ## Related topics
 

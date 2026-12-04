@@ -6,7 +6,7 @@ zendesk:
   labels: voice pe, troubleshooting, reinstall
 ---
 
-Reinstalling the firmware from bootloader mode is an **extreme measure**. Only do this if you have tried and failed to using the steps on [reinstalling the firmware](/hc/en-us/articles/25800241218717).
+Reinstalling the firmware from bootloader mode is an **extreme measure**. It erases all data on the device. Only do this if [reinstalling the firmware](/hc/en-us/articles/25800241218717) the usual way didn't work.
 
 ## Prerequisites
 
@@ -46,25 +46,45 @@ Reinstalling the firmware from bootloader mode is an **extreme measure**. Only d
 {% endstep %}
 
 {% step "Opening the web installer page" %}
-{% image "/static/img/voice-pe/voice_esp_connect_usb.png" "Screenshot showing USB device list" %}
+{% image "/static/img/voice-pe/voice_installer_start.png" "Web installer page with the Install firmware button, the version it installs, and the Other versions section with a Version dropdown menu" %}
 {% stepContent %}
 
-   1. Open the ESPHome web installer page for Home Assistant Voice Preview Edition.
+   1. Open the [web installer page for Home Assistant Voice Preview Edition](https://firmware.nabucasa.com/install/voice-pe/).
       - **Info**: The web installer is a tool that allows you to install software on your device.
-   2. On the web installer page, select **Connect** and select the device from the list of USB devices.
-   3. Select **Connect** again.
+   2. To install a version other than the latest, open **Other versions** and select it from the **Version** dropdown menu.
+   3. Select **Install firmware**.
+   4. In the list of serial ports that your browser shows, select the device, then select **Connect**.
 
 {% endstepContent %}
 {% endstep %}
 
-{% step "Installing the firmware" %}
-{% image "/static/img/voice-pe/voice_esp_connect_usb.png" "Screenshot showing USB device list" %}
+{% step "Starting the installation" %}
+{% image "/static/img/voice-pe/voice_installer_bootloader.png" "Installer dialog with the options Install Nabu Casa.Home Assistant Voice PE and Logs & Console" %}
 {% stepContent %}
 
-   1. Select **Install** and follow the wizard.
-   2. Once the installation is complete, power-cycle the device:
-   3. Unplug the USB-C cable and plug it back in.
-   4. To add the device to Home Assistant, follow the [getting started](/hc/en-us/articles/25918770371229) steps.
+   1. In the installer dialog, select **Install Nabu Casa.Home Assistant Voice PE**.
+
+{% endstepContent %}
+{% endstep %}
+
+{% step "Confirming the installation" %}
+{% image "/static/img/voice-pe/voice_installer_confirm_install.png" "Confirm Installation dialog asking to install Nabu Casa.Home Assistant Voice PE 2026.9.1, with a warning that all data on the device will be erased, and Back and Install buttons" %}
+{% stepContent %}
+
+   1. In the **Confirm Installation** dialog, select **Install**.
+      - The installer erases the device, then installs the firmware. This takes about 2 minutes. Keep the installer page visible, so the installation doesn't slow down.
+
+{% endstepContent %}
+{% endstep %}
+
+{% step "Finishing the installation" %}
+{% image "/static/img/voice-pe/voice_installer_in_progress.png" "Installing dialog of the web installer, showing 72% and This will take 2 minutes" %}
+{% stepContent %}
+
+   1. When the installer shows **Installation complete!**, select **Next**.
+   2. The installer dialog opens again. Close it, as the firmware is already installed.
+      - **Result**: The installer page shows **Done**. The device restarts by itself.
+   3. To add the device to Home Assistant, follow the [getting started](/hc/en-us/articles/25918770371229) steps.
 
 {% endstepContent %}
 {% endstep %}
