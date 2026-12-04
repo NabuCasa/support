@@ -49,6 +49,7 @@ A device whose wake words aren't verified keeps working as before, without the s
 {% endstep %}
 
 {% step "Installing the beta firmware" %}
+{% image "/static/img/voice-pe/voice_beta_firmware_switch.png" "Configuration section of the device page with the Beta firmware switch turned on, below the firmware update entity, which shows Up-to-date" %}
 {% stepContent %}
 
 Next-generation voice needs the beta firmware of Home Assistant Voice Preview Edition.
@@ -65,10 +66,11 @@ Next-generation voice needs the beta firmware of Home Assistant Voice Preview Ed
 {% endstep %}
 
 {% step "Turning on next-generation voice in Labs" %}
+{% image "/static/img/voice-pe/voice_labs_next_generation_voice.png" "Next-generation voice card in Labs, with a Learn more link and an Enable button" %}
 {% stepContent %}
 
 1. Go to [**Settings** > **System** > **Labs**](https://my.home-assistant.io/redirect/labs/).
-2. Turn on **Next-generation voice**.
+2. On the **Next-generation voice** card, select **Enable**.
    - **Home Assistant OS**: Home Assistant installs and starts the Voice Support app, and sets up the Voice support integration. There is nothing else to do. Installing the app can take several minutes. It's listed under **Settings** > **Apps** once the installation has finished.
    - **Home Assistant Container**: Run the Voice Support app yourself. Follow the steps in [Running the app in a container](https://www.home-assistant.io/integrations/voice_support/#running-the-app-in-a-container).
 

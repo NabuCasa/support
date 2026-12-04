@@ -28,6 +28,9 @@ Unless you have a good reason, don’t take control of the device in the **ESPHo
    - The switch has a test tube icon.
 4. Turn on the **Beta firmware** switch.
    - **Result**: After a moment, the firmware update entity of the device offers the beta firmware.
+
+   ![Configuration section of the device page with the Beta firmware switch turned on, below the firmware update entity, which shows Up-to-date](/static/img/voice-pe/voice_beta_firmware_switch.png)
+
 5. Under **Configuration**, select the firmware update entity.
    - It's listed with the name of your device, because it has no name of its own. Its state is **Up-to-date** or **Update available**.
 6. Select **Update**.
