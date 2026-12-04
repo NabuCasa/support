@@ -19,9 +19,13 @@ To stop a timer, press the center button or say "stop". For details, refer to [S
 
 ## The timer list entity
 
+The timer list entity of the device is called **Timers**. Its entity ID looks like `timer_list.home_assistant_voice_xxxxxx_timers`. To find it, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the **ESPHome** integration. Under **Home Assistant Voice**, select **Device**. **Timers** is listed under **Controls**.
+
 Each timer in the list has an optional name, a duration, and a status: active, paused, finished, or cancelled.
 
-Select the timer list entity to open its dialog. The dialog shows each timer with a live countdown, and the same controls as the [timer list card](#showing-timers-on-a-dashboard). The **Add timer** button is at the bottom of the list.
+Select the **Timers** entity to open its dialog. The dialog shows each timer with a live countdown, and the same controls as the [timer list card](#showing-timers-on-a-dashboard). The **Add timer** button is at the bottom of the list.
+
+![Dialog of the Timers entity with two running timers, Pasta timer and Ramen egg. Each timer has +1:00, pause, and cancel buttons. The Add timer button is at the bottom.](/static/img/voice-pe/voice_timer_list_dialog.png)
 
 Home Assistant keeps timers in memory only, so a restart clears them. Reloading the ESPHome integration also clears active and paused timers.
 
@@ -29,11 +33,18 @@ Home Assistant keeps timers in memory only, so a restart clears them. Reloading 
 
 {% steps %}
 {% step "Adding the timer list card" %}
+{% image "/static/img/voice-pe/voice_timer_list_card.png" "Timer list card with two running timers, Pasta timer and Ramen egg. Each timer shows its remaining time, a progress bar, and +1:00, pause, and cancel buttons. The Add timer button is at the top." %}
 {% stepContent %}
 
-1. [Add a card to your dashboard](https://www.home-assistant.io/dashboards/cards/#adding-cards-to-your-dashboard). In the **By card** dialog, select the **Timer list** card.
-2. In the **Entity** dropdown menu, select the timer list of your device.
-3. Select **Save**.
+1. Open the dashboard where you want the card. In the top right, select the edit button.
+2. Add a card:
+   - In a sections layout, select **+** at the bottom left of a section.
+   - In other layouts, such as masonry, select **Add card** at the bottom right of the view.
+3. On the **By card** tab, select the **Timer list** card.
+4. In the **Entity** dropdown menu, select the **Timers** entity of your device.
+5. Select **Save**, then select **Done** in the top right.
+
+For more on adding cards, refer to [Adding cards to your dashboard](https://www.home-assistant.io/dashboards/cards/#adding-cards-to-your-dashboard).
 
 {% endstepContent %}
 {% endstep %}

@@ -69,14 +69,14 @@ Next-generation voice needs the beta firmware of Home Assistant Voice Preview Ed
 
 1. Go to [**Settings** > **System** > **Labs**](https://my.home-assistant.io/redirect/labs/).
 2. Turn on **Next-generation voice**.
-   - **Home Assistant OS**: Home Assistant installs and starts the Voice Support app, and sets up the Voice support integration. There is nothing else to do.
+   - **Home Assistant OS**: Home Assistant installs and starts the Voice Support app, and sets up the Voice support integration. There is nothing else to do. Installing the app can take several minutes. It's listed under **Settings** > **Apps** once the installation has finished.
    - **Home Assistant Container**: Run the Voice Support app yourself. Follow the steps in [Running the app in a container](https://www.home-assistant.io/integrations/voice_support/#running-the-app-in-a-container).
 
 {% endstepContent %}
 {% endstep %}
 {% endsteps %}
 
-The first time it starts, the Voice Support app downloads a speech model of about 174 MB. Until the download has finished, wake words are checked without it.
+The first time it starts, the Voice Support app downloads a speech model of about 174 MB. Wake words are verified during the download as well.
 
 ## Turning off next-generation voice
 
