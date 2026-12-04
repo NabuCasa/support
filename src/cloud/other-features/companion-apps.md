@@ -18,8 +18,8 @@ On your home network, the app connects to Home Assistant through its internal UR
 
 Set the app to connect through Home Assistant Link:
 
-- **iOS**: In the connection settings, turn on **Home Assistant Cloud**. While it is on, the app does not use the **External URL**.
-- **Android**: Under **Connection information**, open **Home Assistant URL** and select **Use Home Assistant Cloud**.
+- **iOS**: In the connection settings, turn on **Home Assistant Link** (**Home Assistant Cloud** in older app versions). While it is on, the app does not use the **External URL**.
+- **Android**: Under **Connection information**, open **Home Assistant URL** and select **Use Home Assistant Link** (**Use Home Assistant Cloud** in older app versions).
 
 The app then takes the remote address from Home Assistant and follows it when it changes, so you do not need to type it.
 
@@ -29,7 +29,7 @@ The app gets the remote address only for Home Assistant users who can log in fro
 
 The app asks Home Assistant for the current remote address each time it opens, and stores it. After an address change, open the app once. This works on mobile data as well as on your home network.
 
-If the app uses a typed address instead of Home Assistant Link, it keeps using the typed address. Update the address manually in **External URL** (iOS) or **Home Assistant URL** (Android), or turn on Home Assistant Cloud.
+If the app uses a typed address instead of Home Assistant Link, it keeps using the typed address. Update the address manually in **External URL** (iOS) or **Home Assistant URL** (Android), or turn on the Home Assistant Link option in the app.
 
 ## Location and sensor updates
 
@@ -45,11 +45,11 @@ The app and push notifications work without a Home Assistant Link subscription. 
 
 Turn off Wi-Fi on your phone and open your remote address in the phone's browser.
 
-- If the page loads and the app still cannot connect, the address stored in the app is the problem. Turn on Home Assistant Cloud in the app's server settings, or check the typed address.
-- If the page does not load, check that remote access is turned on in Home Assistant under **Settings** > **Home Assistant Cloud**.
+- If the page loads and the app still cannot connect, the address stored in the app is the problem. Turn on the Home Assistant Link option in the app's server settings, or check the typed address.
+- If the page does not load, check that remote access is turned on in Home Assistant under **Settings** > **Home Assistant Link**.
 - If remote access is on and the page still does not load:
 
-   1. Download the support package using the 3 dots in the upper right corner of the Home Assistant Cloud page ([**Settings** > **Home Assistant Cloud**](https://my.home-assistant.io/redirect/cloud/)).
+   1. Download the support package using the 3 dots in the upper right corner of the Home Assistant Link page ([**Settings** > **Home Assistant Link**](https://my.home-assistant.io/redirect/cloud/)).
    2. Use the **Submit a ticket** button at the top of this page and attach the downloaded file to your request.
    
 For other connection problems, refer to [Networking troubleshooting](https://companion.home-assistant.io/docs/troubleshooting/networking).
