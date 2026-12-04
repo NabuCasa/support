@@ -17,7 +17,7 @@ To turn the wake sound on or off, under **Configuration**, toggle the wake sound
 {% endstep %}
 {% endsteps %}
 
-With [next-generation voice](/hc/en-us/articles/41186489737629) turned on, there is no wake sound. You say the wake word and your command in one go, without waiting.
+With [next-generation voice](/hc/en-us/articles/41186489737629) turned on, you say the wake word and your command in one go, and the device plays no wake sound.
 
 ## Related topics
 

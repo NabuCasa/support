@@ -29,7 +29,7 @@ Unless you have a good reason, don’t take control of the device in the **ESPHo
 4. Turn on the **Beta firmware** switch.
    - **Result**: After a moment, the firmware update entity of the device offers the beta firmware.
 5. Under **Configuration**, select the firmware update entity.
-   - This entity doesn't have a name of its own, so it's listed with the name of your device. Its state is **Up-to-date** or **Update available**.
+   - It's listed with the name of your device, because it has no name of its own. Its state is **Up-to-date** or **Update available**.
 6. Select **Update**.
 
 ## Going back to the stable firmware

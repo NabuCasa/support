@@ -19,11 +19,11 @@ To stop a timer, press the center button or say "stop". For details, refer to [S
 
 ## The timer list entity
 
-The device keeps its timers in a timer list entity. Each timer has an optional name, a duration, and a status: active, paused, finished, or cancelled.
+Each timer in the list has an optional name, a duration, and a status: active, paused, finished, or cancelled.
 
 Select the timer list entity to open its dialog. The dialog shows each timer with a live countdown, and the same controls as the [timer list card](#showing-timers-on-a-dashboard). The **Add timer** button is at the bottom of the list.
 
-Timers are kept in memory only, so they're lost when Home Assistant restarts. Reloading the ESPHome integration also clears active and paused timers.
+Home Assistant keeps timers in memory only, so a restart clears them. Reloading the ESPHome integration also clears active and paused timers.
 
 ## Showing timers on a dashboard
 
@@ -54,7 +54,7 @@ The card shows a live countdown for each timer. It only shows the buttons that t
 
 ## Using timers in automations
 
-The timer list entity makes the device's timers available to automations. For example, you can start a three-minute tea timer when the kettle switches off, add time to a timer, pause or cancel it, or send a notification to your phone when a timer finishes. For the triggers, actions, and example automations, refer to the [Timer list integration](https://www.home-assistant.io/integrations/timer_list/).
+You can use the device's timers in automations. For example, start a three-minute tea timer when the kettle switches off, add time to a timer, pause or cancel it, or send a notification to your phone when a timer finishes. For the triggers, actions, and example automations, refer to the [Timer list integration](https://www.home-assistant.io/integrations/timer_list/).
 
 ## Related topics
 

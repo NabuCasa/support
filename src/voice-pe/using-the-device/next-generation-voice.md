@@ -8,11 +8,11 @@ zendesk:
 
 Next-generation voice gives Home Assistant a second opinion on what Home Assistant Voice Preview Edition hears. It's a preview feature in Home Assistant Labs, so how it works may change as development continues.
 
-When the device wakes up, Home Assistant sends that bit of audio to a much larger wake word model in the Voice Support app, which runs on your own hardware. The model double-checks whether you said the wake word. If you didn't, for example when the TV said something that sounded like "Okay Nabu", nothing happens.
+When the device wakes up, Home Assistant sends the audio of the wake word to a much larger wake word model in the Voice Support app, which runs on your own hardware. The model double-checks whether you said the wake word. If you didn't, for example when the TV said something that sounded like "Okay Nabu", nothing happens.
 
 Next-generation voice also changes how you talk to the device:
 
-- **No wake sound**: Say the wake word and your command in one go, for example "Okay Nabu, turn on the lights". There is no wake sound to wait for.
+- **Wake word and command together**: Say the wake word and your command in one go, for example "Okay Nabu, turn on the lights". The device plays no wake sound, so there's nothing to wait for.
 - **Fewer cut-off commands**: The app listens for when you stop talking. It's better at hearing quiet voices and children, so a short pause or a soft voice no longer ends your command halfway.
 
 ## Prerequisites
@@ -58,7 +58,7 @@ Next-generation voice needs the beta firmware of Home Assistant Voice Preview Ed
 2. Turn on the **Beta firmware** switch.
    - **Result**: After a moment, the firmware update entity of the device offers the beta firmware.
 3. Under **Configuration**, select the firmware update entity.
-   - This entity doesn't have a name of its own, so it's listed with the name of your device. Its state is **Up-to-date** or **Update available**.
+   - It's listed with the name of your device, because it has no name of its own. Its state is **Up-to-date** or **Update available**.
 4. Select **Update**.
 
 {% endstepContent %}
