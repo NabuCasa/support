@@ -3,7 +3,7 @@ zendesk:
   article_id: 26205125179549
   name: Remote access - Computer not allowed
   position: 30
-  labels: cloud
+  labels: cloud, link
 ---
 
 ## Logging in with trusted networks: Your computer is not allowed
@@ -13,8 +13,6 @@ zendesk:
 When trying to access the Home Assistant user interface, you see the message:
 
 - **You're about to give `https://somekey.ui.nabu.casa/` access to your Home Assistant instance. Logging in with Trusted Networks. Login aborted: Your computer is not allowed.**
-
-    <img src="/static/img/cloud/login-trusted-networks-01.png" alt="Unable to connect to Home Assistant Cloud">
 
 ### Cause
 

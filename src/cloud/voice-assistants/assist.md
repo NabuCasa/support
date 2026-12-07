@@ -3,12 +3,16 @@ zendesk:
   article_id: 25619427296413
   name: Assist
   position: 10
-  labels: cloud
+  labels: cloud, nabu, link
 ---
 
 <img src="/static/img/logos/assist-logo.png" class='no-shadow' alt='Assist logo' style='width: 150px; float: right'>
 
-[Assist](https://www.home-assistant.io/voice_control/) is our voice assistant that allows you to control Home Assistant using natural language.
+[Assist](https://www.home-assistant.io/voice_control/) is the private voice assistant built into your Home Assistant smart home. Nabu is technology built by Nabu Casa to improve Assist and deliver a better voice experience. Nabu powers enhanced speech-to-text (STT), text-to-speech (TTS), and the on-device "Okay Nabu" wake word.
+
+While Assist processes your commands, Nabu-powered STT and TTS can run locally on your system or use cloud-accelerated speech processing through Home Assistant Link. For details on your speech processing options, see [Other Home Assistant Link features](/hc/en-us/sections/24979949352861).
+
+To configure Assist and set up your voice pipeline, go to [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/). [Learn more about Nabu](https://www.nabucasa.com/nabu/).
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/HqYbhk6vq9E" videotitle="This 70s Walkie Talkie controls your smart home" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -35,9 +39,15 @@ Assist is built on top of an open voice foundation and powered by knowledge prov
 
 ## Supported languages
 
-Currently, over 50 languages are supported. To check if yours is there, go to [**Settings** > **Voice Assistant**](https://my.home-assistant.io/redirect/voice_assistants/) and select **Home Assistant Cloud**. Open the **Language** dropdown. Select your language and check if it appears as a **Conversation agent**. If it's there, your language is supported.
+Currently, over 50 languages are supported. Assist understands your commands through the default **Home Assistant** conversation agent. Home Assistant Link provides speech-to-text and text-to-speech, not the conversation agent. Speech-to-text supports more languages than the conversation agent, so a language can be available for speech-to-text before Assist can understand commands in it.
 
-<img src="/static/img/cloud/assist_home-assistant-cloud_languages.png" alt="Languages supported by Home Assistant Cloud">
+To check if Assist supports your language:
+
+1. Go to [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/) and select **Add assistant**.
+2. Open the **Language** dropdown and select your language.
+3. Open the **Conversation agent** dropdown. If **Home Assistant** is offered, Assist supports your language.
+
+For the languages available for speech processing, see [Speech-to-text (STT)](/hc/en-us/articles/29718084245149) and [Text-to-speech (TTS)](/hc/en-us/articles/25619386304541).
 
 ## Make an announcement
 
@@ -63,8 +73,8 @@ We are hard at work to improve the voice assistant experience. We are currently 
 
 The video showcases different ways to talk to Home Assistant.
 
-- [Google Assistant via Home Assistant Cloud](/hc/en-us/articles/25619376817053-Google-Assistant)
-- [Alexa via Home Assistant Cloud](/hc/en-us/articles/25619363899677)
+- [Google Assistant via Home Assistant Link](/hc/en-us/articles/25619376817053-Google-Assistant)
+- [Alexa via Home Assistant Link](/hc/en-us/articles/25619363899677)
 - [Android Assist native integration](https://www.home-assistant.io/voice_control/android/)
 - [ESP32 S3-BOX-3](https://www.home-assistant.io/voice_control/s3_box_voice_assistant/)
 - [ESPhome-based voice assistant via Assist - using an M5Stack ATOM Echo](https://www.home-assistant.io/voice_control/thirteen-usd-voice-remote/)
