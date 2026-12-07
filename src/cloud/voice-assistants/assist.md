@@ -39,16 +39,15 @@ Assist is built on top of an open voice foundation and powered by knowledge prov
 
 ## Supported languages
 
-Currently, over 50 languages are supported. To check if yours is there, go to [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/) and select **Home Assistant Link**. Open the **Language** dropdown. Select your language and check if it appears as a **Conversation agent**. If it's there, your language is supported.
+Currently, over 50 languages are supported. Assist understands your commands through the default **Home Assistant** conversation agent. Home Assistant Link provides speech-to-text and text-to-speech, not the conversation agent. Speech-to-text supports more languages than the conversation agent, so a language can be available for speech-to-text before Assist can understand commands in it.
 
-<img src="/static/img/cloud/assist_home-assistant-cloud_languages.png" alt="Languages supported by Home Assistant Link">
+To check if Assist supports your language:
 
-If **Home Assistant Link** is not offered as a **Conversation agent**, its entity may be disabled. Disabled entities are hidden from the entity list by default, so the steps below include showing them.
+1. Go to [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/) and select **Add assistant**.
+2. Open the **Language** dropdown and select your language.
+3. Open the **Conversation agent** dropdown. If **Home Assistant** is offered, Assist supports your language.
 
-1. In Home Assistant, go to [**Settings** > **Devices & services** > **Entities**](https://my.home-assistant.io/redirect/entities/).
-2. In the **Filters** panel, expand **Status**. Select **Disabled** and clear **Enabled**, so that only disabled entities are listed.
-3. Search for `home_assistant_cloud`.
-4. Select each entity in the list, open its settings, and turn on **Enabled**.
+For the languages available for speech processing, see [Speech-to-text (STT)](/hc/en-us/articles/29718084245149) and [Text-to-speech (TTS)](/hc/en-us/articles/25619386304541).
 
 ## Make an announcement
 
