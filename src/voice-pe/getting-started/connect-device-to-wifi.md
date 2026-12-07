@@ -49,7 +49,7 @@ Using your iPhone/Android is the easiest way to connect your {{ productName }} t
 
 ### Onboarding via Bluetooth
 
-If you don't want to use a phone and your Home Assistant has Bluetooth: either onboard Bluetooth, or an ESPHome device set up as a [Bluetooth proxy](https://esphome.io/projects/?type=bluetooth) and connected to Home Assistant.
+If you don't want to use a phone and your Home Assistant has [Bluetooth](https://www.home-assistant.io/connectivity/bluetooth/): either onboard Bluetooth, or an ESPHome device set up as a [Bluetooth proxy](https://esphome.io/projects/?type=bluetooth) and connected to Home Assistant.
 
 {% endstepContent %}
 {% endprereq %}
@@ -124,17 +124,17 @@ If you don't want to use a phone and your Home Assistant has Bluetooth: either o
 {% endstep %}
 
 {% step "Following the wizard steps" %}
-{% image "/static/img/voice-pe/voice_choose_hw_for_processing.png" "Screenshot of onboarding wizard" %}
+{% image "/static/img/voice-pe/voice_choose_hw_for_processing.png" "Screenshot of the onboarding wizard asking how you want your voice to be processed" %}
 {% stepContent %}
 
    1. The wizard starts checking for updates.
       - Follow the instructions on screen.
-   2. If you are connected to Home Assistant Cloud, the Cloud Assistant is used. Your job is done here.
-   3. If you are not connected to Home Assistant Cloud, you will see a step What Hardware do you want to use?:
-      - **Option 1**: If you choose Home Assistant Cloud:
-        - If you already have Home Assistant Cloud account, select **Log in** and enter your login credentials. If not, enter email and password, select **Next** and follow the wizard.
+   2. If you are connected to Home Assistant Link, the **Home Assistant Link** voice assistant is used. Your job is done here.
+   3. If you are not connected to Home Assistant Link, you will see the step **How do you want your voice to be processed?**:
+      - **Option 1**: If you choose **Home Assistant Link**:
+        - If you already have a Nabu Casa account, select **Log in** and enter your login credentials. If not, enter email and password, select **Next** and follow the wizard.
         - If you do not have an account yet, select **Learn more**, then **Try 1 month for free**.
-        - For more information, refer to the guide on [Getting started with Home Assistant Cloud](https://www.home-assistant.io/voice_control/voice_remote_cloud_assistant/).
+        - For more information, refer to the guide on [Set up a voice assistant with Home Assistant Link](https://www.home-assistant.io/voice_control/voice_remote_cloud_assistant/).
       - **Option 2**: If you choose **Do it yourself**:
         - **Info**: If you have lower-power hardware, this option is not recommended. Weaker Home Assistant hardware can lead to slow speech processing.
         - Select **Setup with apps**.

@@ -3,7 +3,7 @@ zendesk:
   article_id: 25619363899677
   name: Configuring Amazon Alexa to work with Home Assistant
   position: 30
-  labels: cloud
+  labels: cloud, link
 ---
 
 The [Alexa integration](https://www.home-assistant.io/integrations/alexa/) allows you to control the Home Assistant entities via the [Home Assistant Smart Home skill](https://www.home-assistant.io/integrations/alexa.smart_home/) for Amazon Alexa. You can then say things like "Alexa, turn on the kitchen light" to control your local Home Assistant.
@@ -17,8 +17,8 @@ The [Alexa integration](https://www.home-assistant.io/integrations/alexa/) allow
 
 ## To control Home Assistant entities from Alexa
 
-1. [Set up Home Assistant Cloud](/hc/en-us/articles/25649130769949).
-2. Under [**Settings** > **Voice assistant**](https://my.home-assistant.io/redirect/voice_assistants/), enable **Alexa**.
+1. [Set up Home Assistant Link](/hc/en-us/articles/25649130769949).
+2. Under [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/), enable **Alexa**.
 
    <img src="/static/img/cloud/alexa-enable.png" alt="Enable Alexa">
 
@@ -75,6 +75,8 @@ Currently, the following domains are available to be used with Alexa:
 - [Automation](https://www.home-assistant.io/integrations/automation/) (enables/disables)
 - [Binary sensor](https://www.home-assistant.io/integrations/binary_sensor/)
 - [Camera](https://www.home-assistant.io/integrations/camera/)
+  - To stream a camera to an Echo device, Home Assistant needs an external HTTPS address on port 443. [Remote access](/hc/en-us/articles/26474279202973) provides one.
+  - From Home Assistant 2026.11, Echo Show devices can also show the live view of cameras that support WebRTC. This doesn't need remote access. See [WebRTC live view](https://www.home-assistant.io/integrations/alexa.smart_home/#webrtc-live-view).
 - [Climate](https://www.home-assistant.io/integrations/climate/)
 - [Cover](https://www.home-assistant.io/integrations/cover/)
 - [Fan](https://www.home-assistant.io/integrations/fan/) (supports on/off and set speed)
@@ -88,11 +90,15 @@ Currently, the following domains are available to be used with Alexa:
 - [Sensor](https://www.home-assistant.io/integrations/sensor/)
 - [Switch](https://www.home-assistant.io/integrations/switch/)
 
+## How Alexa connects to Home Assistant
+
+Home Assistant keeps its own secure connection to Home Assistant Link. Alexa's requests reach Home Assistant through that connection, so Alexa doesn't need remote access. The exception is camera streams (see **Camera** under [List of available domains](#list-of-available-domains)). Remote access is a separate feature that makes your Home Assistant reachable from outside your home. It stays off until you [enable it](/hc/en-us/articles/26474279202973).
+
 ## Manual configuration
 
 You can use the [`configuration.yaml`](https://www.home-assistant.io/docs/configuration/) file to configure the entities that are being shown to Alexa and how they are exposed.
 
-If you use any filters, as shown in the example below, the entities can no longer be exposed via User Interface. They are still listed under [**Settings** > **Voice assistant**](https://my.home-assistant.io/redirect/voice_assistants/) > **Expose**, but are shown grayed out.
+If you use any filters, as shown in the example below, the entities can no longer be exposed via User Interface. They are still listed under [**Settings** > **Voice assistants**](https://my.home-assistant.io/redirect/voice_assistants/) > **Expose**, but are shown grayed out.
 
 ```yml
 # Example configuration.yaml entry configuring Alexa
@@ -150,4 +156,4 @@ cloud:
 
 - [Alexa integration](https://www.home-assistant.io/integrations/alexa/)
 - [Home Assistant Smart Home skill](https://www.home-assistant.io/integrations/alexa.smart_home/)
-- [Set up Home Assistant Cloud](/hc/en-us/articles/25649130769949)
+- [Set up Home Assistant Link](/hc/en-us/articles/25649130769949)
