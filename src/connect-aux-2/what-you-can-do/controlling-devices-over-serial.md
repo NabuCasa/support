@@ -29,7 +29,7 @@ Connect serial equipment to RS-232 Port 1 or Port 2 only, never to the 3.5 mm au
 3. In Home Assistant, add the integration for your device, for example [Denon](https://www.home-assistant.io/integrations/denon_rs232/), [LG](https://www.home-assistant.io/integrations/lg_tv_rs232/), or [Samsung](https://www.home-assistant.io/integrations/samsung_exlink/).
 4. During setup, select the Connect AUX-2 port from the list of serial ports.
 
-If your device doesn't respond, try the other TX/RX switch position.
+If your device doesn't respond, try the other TX/RX switch position. If a Samsung TV doesn't respond, turn off **USB Serial** in the TV settings. See [Samsung TV not responding](/hc/en-us/articles/40528982833565#samsung-tv-not-responding).
 
 ## Check device compatibility
 
@@ -39,7 +39,7 @@ Examples of integrations that support serial proxies:
 
 - [Denon RS-232](https://www.home-assistant.io/integrations/denon_rs232/), for Denon receivers
 - [LG TV via Serial](https://www.home-assistant.io/integrations/lg_tv_rs232/), for LG TVs. Set the [TX/RX switch](#the-tx-rx-switch) for the port you use to **II**.
-- [Samsung TV via ExLink](https://www.home-assistant.io/integrations/samsung_exlink/), for Samsung TVs. Set the [TX/RX switch](#the-tx-rx-switch) for the port you use to **X**, the factory setting.
+- [Samsung TV via ExLink](https://www.home-assistant.io/integrations/samsung_exlink/), for Samsung TVs. Set the [TX/RX switch](#the-tx-rx-switch) for the port you use to **X**, the factory setting. On some models, the **USB Serial** setting on the TV must be off for the EX-LINK jack to work.
 
 ### Community integrations
 
