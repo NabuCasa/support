@@ -23,6 +23,7 @@ Next-generation voice also changes how you talk to the device:
 
 - Home Assistant 2026.12 or later
 - Home Assistant Voice Preview Edition set up and running in Home Assistant
+- Beta firmware 26.11.0 or later on the device. To install it, follow the [Installing the beta firmware](#to-turn-on-next-generation-voice) step.
 - A wake word that next-generation voice can verify. Refer to [Supported wake words](#supported-wake-words).
 
 {% endstepContent %}
@@ -52,7 +53,7 @@ A device whose wake words aren't verified keeps working as before, without the s
 {% image "/static/img/voice-pe/voice_beta_firmware_switch.png" "Configuration section of the device page with the Beta firmware switch turned on, below the firmware update entity, which shows Up-to-date" %}
 {% stepContent %}
 
-Next-generation voice needs the beta firmware of Home Assistant Voice Preview Edition.
+Next-generation voice needs beta firmware 26.11.0 or later.
 
 1. Under **Configuration**, enable the **Beta firmware** switch. It's disabled by default. To enable it, refer to [Disabling or enabling an entity](https://www.home-assistant.io/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
    - The switch has a test tube icon.
@@ -71,7 +72,7 @@ Next-generation voice needs the beta firmware of Home Assistant Voice Preview Ed
 
 1. Go to [**Settings** > **System** > **Labs**](https://my.home-assistant.io/redirect/labs/).
 2. On the **Next-generation voice** card, select **Enable**.
-   - **Home Assistant OS**: Home Assistant installs and starts the Voice Support app, and sets up the Voice support integration. There is nothing else to do. Installing the app can take several minutes. It's listed under **Settings** > **Apps** once the installation has finished.
+   - **Home Assistant OS**: Home Assistant installs and starts the Voice Support app and sets up the Voice support integration. This can take several minutes. The app appears under **Settings** > **Apps** once it's installed.
    - **Home Assistant Container**: Run the Voice Support app yourself. Follow the steps in [Running the app in a container](https://www.home-assistant.io/integrations/voice_support/#running-the-app-in-a-container).
 
 {% endstepContent %}
@@ -93,11 +94,11 @@ Turn off next-generation voice before you go back to the stable firmware. With t
 
 ### The Voice Support app could not be set up
 
-On Home Assistant OS, Home Assistant creates a repair issue when it cannot install or start the Voice Support app. Check the app under [**Settings** > **Apps** > **Install app**](https://my.home-assistant.io/redirect/supervisor_store/), then restart Home Assistant to try again.
+On Home Assistant OS, Home Assistant creates a repair issue when it can't install or start the Voice Support app. Check the app under [**Settings** > **Apps** > **Install app**](https://my.home-assistant.io/redirect/supervisor_store/), then restart Home Assistant to try again.
 
 ### The Voice Support app is stopped
 
-The device keeps working. Wake words are accepted without the second opinion, and Home Assistant detects the end of your command itself.
+The device keeps working. Home Assistant accepts wake words without the second opinion and detects the end of your command itself.
 
 ## Related topics
 

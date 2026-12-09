@@ -65,7 +65,7 @@ The card shows a live countdown for each timer. It only shows the buttons that t
 
 ## Using timers in automations
 
-You can use the device's timers in automations. For example, start a three-minute tea timer when the kettle switches off, add time to a timer, pause or cancel it, or send a notification to your phone when a timer finishes. For the triggers, actions, and example automations, refer to the [Timer list integration](https://www.home-assistant.io/integrations/timer_list/).
+Automations can use the device's timers. For example, an automation can start a three-minute tea timer when the kettle switches off, add time to a timer, pause or cancel it, or send a notification to your phone when a timer finishes. For the triggers, actions, and example automations, refer to the [Timer list integration](https://www.home-assistant.io/integrations/timer_list/).
 
 ## Related topics
 

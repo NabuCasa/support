@@ -20,7 +20,7 @@ Unless you have a good reason, don’t take control of the device in the **ESPHo
 
 ## Switching to the beta firmware
 
-[Next-generation voice](/hc/en-us/articles/41186489737629) needs the beta firmware.
+[Next-generation voice](/hc/en-us/articles/41186489737629) needs beta firmware 26.11.0 or later.
 
 1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the **ESPHome** integration.
 2. From the list, under **Home Assistant Voice**, select **Device**.
