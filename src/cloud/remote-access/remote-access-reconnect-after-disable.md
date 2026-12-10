@@ -12,7 +12,7 @@ The Home Assistant team has built an update (2026.12.2) that fixes this vulnerab
 
 ## Who is affected
 
-- **Remote access on, not yet updated**: your system was disconnected immediately through the cloud. Follow the steps below to reconnect.
+- **Remote access on, not yet updated**: your system was disconnected immediately. Follow the steps below to reconnect.
 - **Remote access off**: your system is not vulnerable. There is nothing to do, but updating is still recommended.
 
 ## How to reconnect
