@@ -6,7 +6,7 @@ zendesk:
   labels: cloud, link
 ---
 
-Home Assistant Link remote access has been disabled for all users on Home Assistant 2026.12.1 and older. This is [due to a vulnerability](https://www.home-assistant.io/security/), and we disabled remote access to keep your system safe.
+Home Assistant Link remote access has been disabled for all users on Home Assistant 2026.12.1 and older. This is [due to a vulnerability](https://alerts.home-assistant.io/), and we disabled remote access to keep your system safe.
 
 The Home Assistant team has built an update (2026.12.2) that fixes this vulnerability. Please update to this version immediately to keep your system online.
 
@@ -21,14 +21,14 @@ The Home Assistant team has built an update (2026.12.2) that fixes this vulnerab
 
 1. Access your system on its local network.
 2. [Make and download a backup](https://my.home-assistant.io/redirect/backup/).
-3. [Update Home Assistant](https://www.home-assistant.io/docs/installation/updating/).
+3. [Update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/).
 
 ### Option 2 (only as a last resort): Update remotely
 
 1. Go to your [Nabu Casa account page](https://account.nabucasa.com/).
 2. In the **Services** tab, under **Remote access**, select **Enable**.
    - It can take up to 15 minutes for remote access to be reestablished.
-3. Access your system remotely, and [update Home Assistant](https://www.home-assistant.io/docs/installation/updating/) immediately.
+3. Access your system remotely, and [update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/) immediately.
 
 {% callout "note" %}
 
