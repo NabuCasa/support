@@ -1,6 +1,6 @@
 ---
 zendesk:
-  article_id:
+  article_id: 41353664169757
   name: Reconnect Home Assistant Link after remote access has been disabled
   position: 5
   labels: cloud, link
