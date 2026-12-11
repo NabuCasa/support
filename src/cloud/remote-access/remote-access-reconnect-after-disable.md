@@ -6,35 +6,39 @@ zendesk:
   labels: cloud, link
 ---
 
-Home Assistant Link remote access has been disabled for all users on Home Assistant 2026.12.1 and older. This is [due to a vulnerability](https://alerts.home-assistant.io/), and we disabled remote access to keep your system safe.
+We turned off Home Assistant Link remote access on every system running Home Assistant 2026.12.1 or older to protect it from a [vulnerability](https://alerts.home-assistant.io/alerts/orjson/).
 
-The Home Assistant team has built an update (2026.12.2) that fixes this vulnerability. Please update to this version immediately to keep your system online.
+Home Assistant 2026.12.2 fixes the vulnerability. Update to it now.
 
 ## Who is affected
 
-- **Remote access on, not yet updated**: your system was disconnected immediately. Follow the steps below to reconnect.
-- **Remote access off**: your system is not vulnerable. There is nothing to do, but updating is still recommended.
+Every system running Home Assistant 2026.12.1 or older is affected. What you need to do depends on whether remote access was on:
+
+- **Remote access on, not yet updated**: we disconnected your system. To get remote access back, [reconnect](#how-to-reconnect).
+- **Remote access off**: your system can't be reached through Home Assistant Link. We still recommend updating.
 
 ## How to reconnect
 
 ### Option 1 (preferred): Update Home Assistant on your local network
 
-1. Access your system on its local network.
+1. Open Home Assistant on your local network.
 2. [Make and download a backup](https://my.home-assistant.io/redirect/backup/).
 3. [Update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/).
 
 ### Option 2 (only as a last resort): Update remotely
 
 1. Go to your [Nabu Casa account page](https://account.nabucasa.com/).
-2. A banner will be at the top of your account page that will walk you through re-enabling remote access.
-   - It can take up to 15 minutes for remote access to be reestablished.
-3. Access your system remotely, and [update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/) immediately.
+2. To re-enable remote access, follow the banner at the top of the page.
+   - Remote access can take up to 15 minutes to reconnect.
+3. Open Home Assistant remotely and [update it](https://www.home-assistant.io/common-tasks/general/updating/) right away.
 
 {% callout "note" %}
 
-If in the past you disabled **Allow external activation of remote access** in your Home Assistant Link settings, you will not be able to enable remote access remotely.
+If you turned off **Allow external activation of remote access** in your Home Assistant Link settings, you can't re-enable remote access remotely.
 
 {% endcallout %}
+
+{% image "/static/img/cloud/ha-remote-access-remote-activation.png" "Security options in the Home Assistant Link settings, with the Allow external activation of remote access toggle turned on" %}
 
 ## Related topics
 
