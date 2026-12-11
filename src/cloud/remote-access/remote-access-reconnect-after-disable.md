@@ -26,7 +26,7 @@ The Home Assistant team has built an update (2026.12.2) that fixes this vulnerab
 ### Option 2 (only as a last resort): Update remotely
 
 1. Go to your [Nabu Casa account page](https://account.nabucasa.com/).
-2. In the **Services** tab, under **Remote access**, select **Enable**.
+2. A banner will be at the top of your account page that will walk you through re-enabling remote access.
    - It can take up to 15 minutes for remote access to be reestablished.
 3. Access your system remotely, and [update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/) immediately.
 
