@@ -34,7 +34,10 @@ To use the "Okay Nabu" wake word with Assist, [install Home Assistant](https://w
 {% endstep %}
 {% endsteps %}
 
+With [next-generation voice](/hc/en-us/articles/41186489737629), Home Assistant double-checks these three wake words to reduce false triggers. It doesn't verify custom wake words. If a custom wake word is active on the device too, Home Assistant verifies none of its wake words.
+
 ## Related topics
 
 - [Turning the wake sound on or off](/hc/en-us/articles/25774481113629)
 - [Conversing without wake word](/hc/en-us/articles/25775805328029)
+- [Trying next-generation voice](/hc/en-us/articles/41186489737629)

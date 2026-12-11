@@ -27,3 +27,4 @@ zendesk:
 ## Related topics
 
 - [Using the center button to trigger automations](/hc/en-us/articles/25774619221661)
+- [Managing timers](/hc/en-us/articles/41186578383005)
