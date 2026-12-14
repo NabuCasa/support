@@ -31,6 +31,20 @@ Two tips can make brute forcing practically impossible:
 1. **Use a strong password** filled with mixed characters and symbols (you can [generate one on this website](https://bitwarden.com/password-generator/#password-generator)).   
 2. **Set up [two-factor authentication](https://my.home-assistant.io/create-link/?redirect=profile_security)** in Home Assistant for all user accounts.
 
+### Requiring client certificates (mTLS)
+
+Home Assistant can require a client certificate for remote access, also called mutual TLS (mTLS). Only devices that hold a certificate signed by your own certificate authority (CA) can then open your remote access URL. Other devices get a closed connection and never see the login page. The option is **Require client certificates for remote access**, under [**Settings** > **System** > **Network**](https://my.home-assistant.io/redirect/network/) > **HTTP server** > **SSL/TLS**.
+
+Client certificates are supported for advanced users who already create and manage their own certificates. For most systems, a strong password and two-factor authentication are the right protection.
+
+Before you turn it on:
+
+- When your certificates expire, or Home Assistant can't load your CA file, remote access stops working.
+- If Home Assistant serves HTTPS itself, the CA setting applies to local connections too. Expired certificates then lock you out completely, including at home. Recovery mode doesn't restore access.
+- Getting back in requires SSH or Samba access to the Home Assistant host. Set it up and test it first.
+
+For the settings, see the [HTTP integration documentation](https://www.home-assistant.io/integrations/http/). To add a certificate to the Home Assistant app, see [TLS client authentication](https://companion.home-assistant.io/docs/getting_started/#tls-client-authentication).
+
 ## Insecure versions
 
 In the rare instances when Home Assistant versions are known to have security issues, we block their connection with Home Assistant Link’s remote access feature. This helps in securing your Home Assistant instance.
