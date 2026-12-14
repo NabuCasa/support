@@ -33,15 +33,15 @@ Two tips can make brute forcing practically impossible:
 
 ### Requiring client certificates (mTLS)
 
-Home Assistant can require a client certificate for remote access, also called mutual TLS (mTLS). Only devices that hold a certificate signed by your own certificate authority (CA) can then open your remote access URL. Other devices get a closed connection and never see the login page. The option is **Require client certificates for remote access**, under [**Settings** > **System** > **Network**](https://my.home-assistant.io/redirect/network/) > **HTTP server** > **SSL/TLS**.
+Home Assistant can require a client certificate for remote access. This is called mutual TLS (mTLS). Only devices that hold a certificate signed by your own certificate authority (CA) can then open your remote access URL. Other devices are disconnected before they reach the login page. The setting is **Require client certificates for remote access**, under [**Settings** > **System** > **Network**](https://my.home-assistant.io/redirect/network/) > **HTTP server** > **SSL/TLS**.
 
-Client certificates are supported for advanced users who already create and manage their own certificates. For most systems, a strong password and two-factor authentication are the right protection.
+Client certificates are for advanced users who already create and manage their own certificates. For most systems, a strong password and two-factor authentication are the right protection.
 
 Before you turn it on:
 
-- When your certificates expire, or Home Assistant can't load your CA file, remote access stops working.
+- If your certificates expire or Home Assistant can't load your CA file, remote access stops working.
 - If Home Assistant serves HTTPS itself, the CA setting applies to local connections too. Expired certificates then lock you out completely, including at home. Recovery mode doesn't restore access.
-- Getting back in requires SSH or Samba access to the Home Assistant host. Set it up and test it first.
+- To get back in, you need SSH or Samba access to the Home Assistant host. Set it up and test it first.
 
 For the settings, see the [HTTP integration documentation](https://www.home-assistant.io/integrations/http/). To add a certificate to the Home Assistant app, see [TLS client authentication](https://companion.home-assistant.io/docs/getting_started/#tls-client-authentication).
 
