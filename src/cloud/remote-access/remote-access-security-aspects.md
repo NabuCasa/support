@@ -45,7 +45,7 @@ We always recommend keeping your Home Assistant system up-to-date. Also, it's im
 
 **Currently blocked versions of Home Assistant:**
 
-- Home Assistant Core 2021.1.4 and older. [More information](https://www.home-assistant.io/blog/2021/01/23/security-disclosure2/).
+- Home Assistant Core 2026.12.1 and older. [More information](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
 
 ## Related topics
 
