@@ -70,6 +70,18 @@ zendesk:
 | Enclosure | Polycarbonate plastic; white and semi-transparent |
 | Operating conditions | Indoor use only; 0–65 °C (32–149 °F); non-condensing humidity; keep dry, out of direct sunlight and heat |
 
+## 3D files
+
+Use these files to design your own mounts, cases and accessories for Connect AUX-2.
+
+- [Enclosure 3D model (STEP, 7z)](/static/docs/connect-aux-2/ha-connect-aux-2-enclosure-3d-step.7z): the enclosure with the circuit board inside. The board and its components are separate bodies, so you can hide them in your CAD app and still check where screws and mounting holes can go.
+- [Circuit board layout, top side (DXF, 7z)](/static/docs/connect-aux-2/ha-connect-aux-2-pcb-top-dxf.7z)
+- [Circuit board layout, bottom side (DXF, 7z)](/static/docs/connect-aux-2/ha-connect-aux-2-pcb-bottom-dxf.7z)
+
+### Community designs
+
+- [DIN rail mount (on printables)](https://www.printables.com/model/1845004-home-assistant-connect-aux-2-din-rail-mount): a community project, not made by Nabu Casa.
+
 ## Resources
 
 - Product page: [nabucasa.com/hardware/aux-2](https://www.nabucasa.com/hardware/aux-2/)
