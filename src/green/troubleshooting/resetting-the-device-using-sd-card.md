@@ -62,8 +62,9 @@ This process clears the data disk on your Green. Unless you [create a backup](ht
 {% image "/static/img/green/download-circle-outline.svg" "Downloading the required software" %}
 {% stepContent %}
 
-1. Download the Home Assistant Green OS installer: [green_installer-20261015.img.xz](https://github.com/NabuCasa/buildroot-installer/releases/download/release-20261015/green_installer-20261015.img.xz)
-   - This file is hosted on the [NabuCasa buildroot-installer releases page](https://github.com/NabuCasa/buildroot-installer/releases/tag/release-20261015) on GitHub.
+1. Download the Home Assistant Green OS installer: [green_installer-20261210.img.xz](https://github.com/NabuCasa/buildroot-installer/releases/download/release-20261210/green_installer-20261210.img.xz)
+   - This file is hosted on the [NabuCasa buildroot-installer releases page](https://github.com/NabuCasa/buildroot-installer/releases/tag/release-20261210) on GitHub.
+   - The releases page also lists `green_installer_minimal`. That file is for refurbishing devices; don't use it here.
 2. Download and start [Balena Etcher](https://www.balena.io/etcher).
    - You may need to run it with administrator privileges on Windows.
 
@@ -173,7 +174,7 @@ This process clears the data disk on your Green. Unless you [create a backup](ht
 {% image "/static/img/green/getting_started_04.png" "Getting started with Home Assistant" %}
 {% stepContent %}
 
-- **Info**: Initial startup may take a while, depending on your internet connection.
+- **Info**: Initial startup takes a few minutes, depending on your internet connection. Home Assistant comes preinstalled, so there is no "Preparing Home Assistant" page: the address below doesn't respond for about 3 to 4 minutes, then onboarding opens directly. Don't remove power in the meantime.
 
 1. Install the app: To access Home Assistant from your mobile device, use the QR code to locate the app in the app store.
 2. Select your Home Assistant server:

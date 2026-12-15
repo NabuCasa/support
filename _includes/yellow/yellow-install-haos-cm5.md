@@ -6,7 +6,7 @@
 {% stepContent %}
 
 - Install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)
-- **Info**: If your platform doesn't support the Raspberry Pi Imager, you can use another imager (for example, balenaEtcher) and flash the Home Assistant OS Installer for Yellow directly from [GitHub releases](https://github.com/NabuCasa/yellow-buildroot/releases).
+- **Info**: If your platform doesn't support the Raspberry Pi Imager, you can use another imager (for example, balenaEtcher) and flash the Home Assistant OS Installer for Yellow directly from [GitHub releases](https://github.com/NabuCasa/buildroot-installer/releases/latest) (the `yellow_installer` file).
 
 {% endstepContent %}
 {% endstep %}
