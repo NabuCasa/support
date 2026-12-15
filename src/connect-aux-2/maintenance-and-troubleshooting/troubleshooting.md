@@ -13,7 +13,7 @@ zendesk:
 | Serial or AV device not responding | Cable connected to RS-232 Port 1 or Port 2, not to the audio output. The port you configured matches the port you plugged into. TX/RX switch position. Converter cable and pinout. The serial integration's configuration. Device baud rate and settings. On Samsung TVs, the **USB Serial** setting turned off. See [Samsung TV not responding](#samsung-tv-not-responding). More in [Serial troubleshooting](https://www.home-assistant.io/connectivity/serial/#troubleshooting) and [Controlling devices over serial](/hc/en-us/articles/40528797748125). |
 | USB-to-serial dongle not detected | Waveshare USB TO RS485 (B) dongle; other dongles aren't recognized. More in [Using a USB-to-serial dongle](/hc/en-us/articles/40528805559965) and [Using Connect AUX-2 with Modbus devices](/hc/en-us/articles/40528804425245). |
 | Connect radio adapter not detected | Adapter fully seated in the USB-A port. Only one adapter connected. Connect AUX-2 on the network. The adapter's integration set up in Home Assistant. More in [Using a Connect radio adapter over the network](/hc/en-us/articles/40528828414237). |
-| Z-Wave adapter not working after moving it to Connect AUX-2 | If you use **Z-Wave JS UI**, you need to [update the connection](/hc/en-us/articles/40528828414237#update-the-connection-in-z-wave-js-ui) yourself. If you see an error, check [Z-Wave JS UI errors](#z-wave-js-ui-errors). |
+| Z-Wave adapter not working after moving it to Connect AUX-2 | If you use Z-Wave JS UI, [update the connection](/hc/en-us/articles/40528828414237#update-the-connection-in-z-wave-js-ui). For error messages, see [Z-Wave JS UI errors](#z-wave-js-ui-errors). |
 | Bluetooth devices not discovered | Connect AUX-2 connected to Home Assistant. Try active mode. Keep the proxy in range. Check [Bluetooth troubleshooting](https://www.home-assistant.io/connectivity/bluetooth/#troubleshooting) in the Home Assistant documentation. More in [Using Connect AUX-2 as a Bluetooth proxy](/hc/en-us/articles/40528878292765). |
 | No power, or Power over Ethernet (PoE) not working | One power source at a time. Ethernet without PoE needs USB-C power, see [Power and network options](/hc/en-us/articles/40528734420253). PoE switch or injector compatibility, see [PoE and serial devices](#poe-and-serial-devices) below. |
 
@@ -36,15 +36,15 @@ If the TV still doesn't respond, check that the [TX/RX switch](/hc/en-us/article
 
 ## Z-Wave JS UI errors
 
-After you move a Connect ZWA-2 to Connect AUX-2, **Z-Wave JS UI** can show one of these errors:
+Z-Wave JS UI can show these errors after you move a Connect ZWA-2 to Connect AUX-2:
 
 | Error | Cause | Fix |
 | --- | --- | --- |
-| `No such file or directory` | **Z-Wave JS UI** still looks for the Connect ZWA-2 on the old USB port. | [Update the connection](/hc/en-us/articles/40528828414237#update-the-connection-in-z-wave-js-ui). |
-| `Invalid frame indicator` | The encryption key is missing or wrong. | Copy the key again and enter it in **Serial Port**, including the `=` at the end. |
-| `EHOSTUNREACH` | Connect AUX-2 is offline, or its IP address changed. | Check the IP address. If it changed, update it in **Serial Port**. If it's the same, restart Connect AUX-2. |
+| `No such file or directory` | **Serial Port** still has the old USB address. | [Update the connection](/hc/en-us/articles/40528828414237#update-the-connection-in-z-wave-js-ui). |
+| `Invalid frame indicator` | The encryption key is missing or wrong. | Copy the key again and update it in **Serial Port**. Include the `=` at the end. |
+| `EHOSTUNREACH` | Connect AUX-2 is offline, or its IP address changed. | If the IP address changed, update it in **Serial Port**. If it's the same, restart Connect AUX-2. |
 
-After each fix, select **Save** in the **Z-Wave JS UI** settings and confirm the gateway restart.
+To reconnect, go to **Settings** > **Z-Wave** in Z-Wave JS UI, select **Save**, and confirm the restart.
 
 ## Add or change the Wi-Fi network
 
