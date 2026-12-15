@@ -19,6 +19,33 @@ To move your Connect ZWA-2 closer to your Z-Wave devices, follow the [Connect AU
 
 Connect AUX-2 stores no Z-Wave network data. The network data lives on the Connect ZWA-2.
 
-You can move a Connect ZWA-2, for example from your Home Assistant server to Connect AUX-2. Home Assistant picks up the change and migrates the adapter to its new location.
+You can move a Connect ZWA-2, for example from your Home Assistant server to Connect AUX-2. If you use the **Z-Wave JS** app, Home Assistant picks up the change and migrates the adapter to its new location. If you use **Z-Wave JS UI**, [update the connection yourself](#update-the-connection-in-z-wave-js-ui).
 
 If Home Assistant doesn't detect the adapter, see [Troubleshooting](/hc/en-us/articles/40528982833565).
+
+## Update the connection in Z-Wave JS UI
+
+After you plug the Connect ZWA-2 into Connect AUX-2, enter its new address in **Z-Wave JS UI**. Home Assistant doesn't do this for you.
+
+{% callout "note" %}
+
+Home Assistant may show a discovered Z-Wave card with "via connect-aux-2" in its name. Select **Ignore**. Adding it with **Recommended installation** also installs the **Z-Wave JS** app, and you end up with two Z-Wave servers.
+
+{% endcallout %}
+
+1. In Home Assistant, go to **Settings** > **Devices & services** > **ESPHome** and select Connect AUX-2.
+2. Under **Device info**, note the MAC address. Then select **Show encryption key** and copy the key.
+3. Go to **Settings** > **System** > **Network** > **DHCP browser** and find the IP address next to that MAC address.
+4. In **Z-Wave JS UI**, go to **Settings** > **Z-Wave**.
+5. In **Serial Port**, enter `esphome://<IP address>?key=<encryption key>`. Include the `=` at the end of the key.
+6. Select **Save** and confirm the gateway restart.
+7. If the **Z-Wave** integration in Home Assistant shows a connection error, reload it. Go to **Settings** > **Devices & services** > **Z-Wave**, select the three-dot menu, and select **Reload**.
+
+Reserve the IP address of Connect AUX-2 in your router. If the address changes, **Z-Wave JS UI** loses the connection.
+
+If you already added the discovered card, uninstall the **Z-Wave JS** app:
+
+1. Go to **Settings** > **Apps** > **Z-Wave JS**.
+2. Under **Controls**, select the three-dot menu and select **Uninstall**. **Z-Wave JS UI** stays connected.
+
+If you're replacing another Z-Wave adapter with a Connect ZWA-2, migrate your network first. See Scenario 2 in [Migrating an existing Z-Wave network to Home Assistant Connect ZWA-2](/hc/en-us/articles/29529265751965).
