@@ -10,7 +10,7 @@ zendesk:
 | --- | --- |
 | Connect AUX-2 not discovered, or went offline | Power LED lit. Power-cycle Connect AUX-2. Restart Home Assistant. Wi-Fi signal strength, or the Ethernet cable and port. More in [Connect AUX-2 not discovered or offline](#connect-aux-2-not-discovered-or-offline). |
 | No audio | Cable connected to the 3.5 mm audio output, not to a serial port. Correct cable type for the output you are using (analog or optical). The **Audio Output** setting matches your cable (Analog or Digital). Amplifier input selected. The **Sendspin** switch is on. Player state in Music Assistant. More in [Streaming audio with Sendspin](/hc/en-us/articles/40528779913373). |
-| Serial or AV device not responding | Cable connected to RS-232 Port 1 or Port 2, not to the audio output. The port you configured matches the port you plugged into. TX/RX switch position. Converter cable and pinout. The serial integration's configuration. Device baud rate and settings. More in [Serial troubleshooting](https://www.home-assistant.io/connectivity/serial/#troubleshooting) and [Controlling devices over serial](/hc/en-us/articles/40528797748125). |
+| Serial or AV device not responding | Cable connected to RS-232 Port 1 or Port 2, not to the audio output. The port you configured matches the port you plugged into. TX/RX switch position. Converter cable and pinout. The serial integration's configuration. Device baud rate and settings. On Samsung TVs, the **USB Serial** setting turned off. See [Samsung TV not responding](#samsung-tv-not-responding). More in [Serial troubleshooting](https://www.home-assistant.io/connectivity/serial/#troubleshooting) and [Controlling devices over serial](/hc/en-us/articles/40528797748125). |
 | USB-to-serial dongle not detected | Waveshare USB TO RS485 (B) dongle; other dongles aren't recognized. More in [Using a USB-to-serial dongle](/hc/en-us/articles/40528805559965) and [Using Connect AUX-2 with Modbus devices](/hc/en-us/articles/40528804425245). |
 | Connect radio adapter not detected | Adapter fully seated in the USB-A port. Only one adapter connected. Connect AUX-2 on the network. The adapter's integration set up in Home Assistant. More in [Using a Connect radio adapter over the network](/hc/en-us/articles/40528828414237). |
 | Bluetooth devices not discovered | Connect AUX-2 connected to Home Assistant. Try active mode. Keep the proxy in range. Check [Bluetooth troubleshooting](https://www.home-assistant.io/connectivity/bluetooth/#troubleshooting) in the Home Assistant documentation. More in [Using Connect AUX-2 as a Bluetooth proxy](/hc/en-us/articles/40528878292765). |
@@ -26,6 +26,12 @@ If Connect AUX-2 doesn't appear in Home Assistant, or went offline:
 2. Restart Home Assistant.
 3. On Wi-Fi, check that the signal is strong where Connect AUX-2 is placed. See [Choosing a location](/hc/en-us/articles/40528741239965).
 4. On Ethernet, check that the cable is fully inserted. Try another cable, or another port on your switch or router.
+
+## Samsung TV not responding
+
+If a Samsung TV connected to the EX-LINK jack doesn't respond, turn off **USB Serial** in the TV settings. On some Samsung models, the EX-LINK jack stops working while **USB Serial** is on.
+
+If the TV still doesn't respond, check that the [TX/RX switch](/hc/en-us/articles/40528797748125#the-tx-rx-switch) for the port you use is set to **X**, the factory setting.
 
 ## Add or change the Wi-Fi network
 

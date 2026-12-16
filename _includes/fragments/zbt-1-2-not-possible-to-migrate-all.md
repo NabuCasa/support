@@ -1,8 +1,8 @@
 
-**Not possible to migrate all settings and devices**
+**Not all settings can be migrated**
 
-This procedure only helps migrate basic network settings to {{ productName }}.
+These steps migrate your Zigbee network, so you don't have to pair all your devices again with {{ productName }}. After the migration:
 
-- Customizations like device names will be lost and automations will need to be updated.
-- Most powered devices like light bulbs will be re-discovered over time (you can speed this up by power-cycling the device) but your battery-powered devices may need to be re-joined to the network for the migration to complete.
-- There is currently no migration path to migrate all settings and devices.
+- Customizations like device names are lost. Update your automations manually.
+- Most mains-powered devices, like light bulbs, are rediscovered over time. To speed this up, power-cycle them.
+- You may need to re-join battery-powered devices to the network manually to complete the migration.
