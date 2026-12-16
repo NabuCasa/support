@@ -49,7 +49,7 @@ When a device's certificate expires, that device loses remote access until you c
   - **Home Assistant serves HTTPS itself:** Home Assistant blocks all connections, local and remote. To get back in, follow [If you lose access to Home Assistant](#if-you-lose-access-to-home-assistant).
 - **iPhone and iPad:** The Home Assistant app supports client certificates. Widgets and Apple Watch complications may not update in the background while you're away from home.
 
-## Step 1: Prepare a way back in
+### Step 1: Prepare a way back in
 
 Set this up first, so you can recover if your certificates stop working.
 
@@ -65,7 +65,7 @@ The web terminal in the Terminal & SSH app runs inside Home Assistant, so it sto
 
 {% endcallout %}
 
-## Step 2: Create a certificate authority and client certificates
+### Step 2: Create a certificate authority and client certificates
 
 You need three kinds of files:
 
@@ -113,11 +113,11 @@ The commands below use OpenSSL 3 on macOS or Linux. On Windows, run them in [Win
 
 3. Repeat the previous step for each device.
 
-## Step 3: Copy the CA certificate to Home Assistant
+### Step 3: Copy the CA certificate to Home Assistant
 
 Copy `ca.crt` into your Home Assistant configuration folder, for example to `/config/mtls/ca.crt`. You can use the File editor or Samba share app for this. The File editor shows the configuration folder as `/homeassistant`, which is the same folder as `/config`.
 
-## Step 4: Turn on the client certificate requirement
+### Step 4: Turn on the client certificate requirement
 
 Make this change from your local address, so you keep access while you test.
 
@@ -130,14 +130,14 @@ If Home Assistant serves HTTPS itself, first install a certificate in the browse
 5. Select **Save**. Home Assistant restarts to apply the settings.
 6. After the restart, confirm the change when Home Assistant asks. If you don't confirm in time, Home Assistant goes back to the previous settings.
 
-## Step 5: Install the certificates on your devices
+### Step 5: Install the certificates on your devices
 
 Each device gets its own `.p12` file. On a device, the Home Assistant app and each browser need the certificate installed separately.
 
 - **Home Assistant app (Android, iPhone, iPad, Mac):** Import the `.p12` file as described in [TLS client authentication](https://companion.home-assistant.io/docs/getting_started/#tls-client-authentication).
 - **Browsers:** Import the `.p12` file into the certificate store of the operating system or browser. When you open your remote access URL, the browser asks which certificate to use.
 
-## Step 6: Test the connection
+### Step 6: Test the connection
 
 Test from outside your home network, for example on mobile data. On your home network, the Home Assistant app uses your local address.
 
