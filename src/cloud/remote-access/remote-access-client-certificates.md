@@ -20,7 +20,16 @@ When a device's certificate expires, that device loses remote access until you c
 
 {% endhazard %}
 
+## Prerequisites
+
+- Home Assistant 2026.12 or later.
+- Home Assistant Link with [remote access](/hc/en-us/articles/26474279202973/) turned on.
+- A computer with OpenSSL 3.
+- SSH or Samba access to the Home Assistant host. [Step 1](#step-1-prepare-a-way-back-in) shows how to set it up.
+
 ## What this setting affects
+
+{% image "/static/img/cloud/client-certificates-what-it-affects.png" "Home Assistant at the top. One dotted line runs down from it and branches to a smart speaker for Alexa and Google Assistant, a laptop for your local address, and a phone for remote access. Only the phone's branch passes through a padlock marked certificate required." %}
 
 - **Remote access through Home Assistant Link:** requires a client certificate.
 - **Amazon Alexa, Google Assistant, and other Home Assistant Link features:** work as before. The setting only applies to remote access.
@@ -63,6 +72,8 @@ You need three kinds of files:
 - `ca.key`: The private key of your CA. It signs your device certificates. Keep it on the computer where you created it, with a backup somewhere safe. Anyone with this file can create certificates that Home Assistant accepts.
 - `ca.crt`: The public certificate of your CA. This file goes to Home Assistant.
 - One `.p12` file per device, for example `phone.p12`. It holds that device's certificate and key, protected with a password.
+
+{% image "/static/img/cloud/client-certificates-files.png" "Your computer, Home Assistant, and a phone standing for each device, joined by dotted lines. Each has its file: ca.key stays on your computer, ca.crt goes to Home Assistant and checks the others, and phone.p12 is one per device." %}
 
 The commands below use OpenSSL 3 on macOS or Linux. On Windows, run them in [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install). Run them on your own computer, not on the Home Assistant host, so the CA key stays off the system that trusts it. The commands create ECDSA keys, which work on Apple devices as well as Android.
 
@@ -133,12 +144,16 @@ Test from outside your home network, for example on mobile data. On your home ne
 - **Device with a certificate:** You see the login page after choosing the certificate.
 - **Device without a certificate:** Opening your remote access URL shows a connection error instead of the login page.
 
+{% image "/static/img/cloud/client-certificates-testing.png" "Two phones. The one with a certificate shows the login page and a green tick. The one without a certificate shows a warning and a cross." %}
+
 If a device without a certificate still reaches the login page, check that you saved the setting in Step 4.
 
 ## Renewing or replacing certificates
 
 - **A device certificate expired or is about to expire:** If your CA is still valid, create a new certificate for that device, as in Step 2, and import the new `.p12` file.
 - **Your CA expired, or a device is lost or stolen:** Create a new CA and new certificates for your devices, replace `ca.crt` in Home Assistant, restart Home Assistant, and import the new `.p12` files. All old certificates stop working.
+
+{% image "/static/img/cloud/client-certificates-expiry.png" "A ten-year timeline. Your CA is one bar across all ten years. Each device certificate lasts two years, with a marker every two years to create a new device certificate." %}
 
 ## Turning it off
 
@@ -153,6 +168,8 @@ If Home Assistant serves HTTPS itself, also clear **SSL peer certificate path** 
 If only a device's certificate expired, create a new one as described in [Renewing or replacing certificates](#renewing-or-replacing-certificates). You don't need the steps below.
 
 If you can't reach Home Assistant in the browser or app, for example because your CA expired, remove the CA setting directly on the Home Assistant host. This edits an internal Home Assistant file, so use it only as a last resort. Home Assistant stores these HTTP settings itself, so editing `configuration.yaml` doesn't change them. Our support team can point you to these steps, but can't do them for you.
+
+{% image "/static/img/cloud/client-certificates-way-back-in.png" "Another computer joined to Home Assistant by a solid line marked SSH or Samba. A padlock beside Home Assistant is marked certificates expired." %}
 
 1. From another computer, connect to the Home Assistant host over SSH or Samba, as set up in [Step 1](#step-1-prepare-a-way-back-in).
 2. Make a backup copy of the file `/config/.storage/http`:
