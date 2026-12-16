@@ -8,14 +8,27 @@ zendesk:
 
 From Home Assistant 2026.12, you can require a client certificate for remote access through Home Assistant Link. Only devices with a certificate you created can open your remote access URL. Every other device gets a closed connection instead of the login page. This is also known as mutual TLS (mTLS).
 
-Your remote access URL is listed in public certificate logs (see [Remote access - security aspects](/hc/en-us/articles/26508882007581/)). With client certificates turned on, any client without one of your certificates, including bots and scanners that find the URL, can't reach your login page. Those clients also can't trigger failed-login notifications.
+Your remote access URL is listed in public certificate logs (see [Remote access - security aspects](/hc/en-us/articles/26508882007581/)). Bots and scanners can find it there. When you require client certificates, they can't reach your login page, because they don't have one of your certificates.
 
-This option is only for users who are comfortable creating and managing their own certificates. When certificates expire, you can lose all access to Home Assistant, and getting back in requires a terminal connection to the host. For most setups, a strong password and two-factor authentication give good protection on their own. For more ways to protect your system, see [Securing your Home Assistant](https://www.home-assistant.io/docs/configuration/securing/).
+Client certificates are a supported feature for experts who already create and manage their own certificates. For most setups, a strong password and two-factor authentication give good protection on their own. For more ways to protect your system, see [Securing your Home Assistant](https://www.home-assistant.io/docs/configuration/securing/).
+
+{% hazard "notice" %}
+
+**Risk of locking yourself out**
+
+When a device's certificate expires, that device loses remote access until you create a new certificate for it. When your certificate authority (CA) expires, all your devices lose remote access. If Home Assistant also serves HTTPS itself, an expired CA blocks local access too, and recovery mode doesn't let you back in. Getting back in then requires SSH or Samba access to the Home Assistant host, set up before you turn this on. Our support team can point you to the [recovery steps](#if-you-lose-access-to-home-assistant), but can't recover your system for you.
+
+{% endhazard %}
 
 ## What this setting affects
 
 - **Remote access through Home Assistant Link:** requires a client certificate.
 - **Amazon Alexa, Google Assistant, and other Home Assistant Link features:** work as before. The setting only applies to remote access.
+- **Webhooks:** Most keep working.
+  - Webhooks you create in the automation editor use a `hooks.nabu.casa` address and keep working.
+  - Integrations that receive webhooks, such as Twilio and IFTTT, keep working. Some, especially from the Marketplace, may not.
+  - The Home Assistant app keeps sending updates as before.
+  - Webhooks sent to your remote access URL (a `ui.nabu.casa` address or your custom domain) stop working.
 - **Your local address:** works as before, without a certificate. If Home Assistant serves HTTPS itself (**SSL certificate path** is set), setting the **SSL peer certificate path** makes local connections require a client certificate too.
 
 ## Before you turn this on
@@ -24,7 +37,7 @@ This option is only for users who are comfortable creating and managing their ow
 - **Locking out one device means replacing all certificates.** If a device is lost or stolen, create a new CA and new certificates for your other devices.
 - **If Home Assistant can't load your CA file,** the result depends on your setup:
   - **Home Assistant doesn't serve HTTPS itself** (**SSL certificate path** is empty): a repair appears and remote access stays off. Fix the file, or use the repair to turn off the client certificate requirement.
-  - **Home Assistant serves HTTPS itself:** Home Assistant blocks all connections, local and remote. To get back in, follow [If you can't access Home Assistant anymore](#if-you-cant-access-home-assistant-anymore).
+  - **Home Assistant serves HTTPS itself:** Home Assistant blocks all connections, local and remote. To get back in, follow [If you lose access to Home Assistant](#if-you-lose-access-to-home-assistant).
 - **iPhone and iPad:** The Home Assistant app supports client certificates. Widgets and Apple Watch complications may not update in the background while you're away from home.
 
 ## Step 1: Prepare a way back in
@@ -32,9 +45,16 @@ This option is only for users who are comfortable creating and managing their ow
 Set this up first, so you can recover if your certificates stop working.
 
 1. Create a full backup, and check that it's stored as your [off-site backup](/hc/en-us/articles/26294320337181) with Home Assistant Link.
-2. Set up SSH access to the Home Assistant host, for example with the [Terminal & SSH app](https://www.home-assistant.io/common-tasks/os/#installing-and-using-the-ssh-add-on).
-3. From another computer, connect to the host over SSH to check that it works.
-   - The app's web terminal runs inside the Home Assistant interface. When you're locked out of Home Assistant, only an SSH connection from another computer still works.
+2. Set up SSH or Samba access to the Home Assistant host:
+   - **SSH:** for example with the [Terminal & SSH app](https://www.home-assistant.io/common-tasks/os/#installing-and-using-the-ssh-app). You can edit files and restart Home Assistant from the command line.
+   - **Samba:** with the [Samba share app](https://www.home-assistant.io/common-tasks/os/#installing-and-using-the-samba-share-app). You can edit files from your computer. To restart Home Assistant afterwards, you need to restart the device it runs on.
+3. From another computer, connect to the host over SSH or open the Samba `config` share to check that it works.
+
+{% callout "important" %}
+
+The web terminal in the Terminal & SSH app runs inside Home Assistant, so it stops working when you're locked out. Use SSH or Samba from another computer instead.
+
+{% endcallout %}
 
 ## Step 2: Create a certificate authority and client certificates
 
@@ -108,7 +128,7 @@ Each device gets its own `.p12` file. On a device, the Home Assistant app and ea
 
 ## Step 6: Test the connection
 
-Test from outside your home network, for example on mobile data. On your home network, the Home Assistant app uses your local address, which doesn't check for a certificate.
+Test from outside your home network, for example on mobile data. On your home network, the Home Assistant app uses your local address.
 
 - **Device with a certificate:** You see the login page after choosing the certificate.
 - **Device without a certificate:** Opening your remote access URL shows a connection error instead of the login page.
@@ -128,24 +148,31 @@ If a device without a certificate still reaches the login page, check that you s
 
 If Home Assistant serves HTTPS itself, also clear **SSL peer certificate path** to stop requiring certificates on local connections.
 
-## If you can't access Home Assistant anymore
+## If you lose access to Home Assistant
 
-If you can't reach Home Assistant in the browser or app, for example because your certificates expired, remove the CA setting directly on the Home Assistant host. Home Assistant stores these HTTP settings itself, so editing `configuration.yaml` doesn't change them.
+If only a device's certificate expired, create a new one as described in [Renewing or replacing certificates](#renewing-or-replacing-certificates). You don't need the steps below.
 
-1. From another computer, connect to the Home Assistant host over SSH, as set up in [Step 1](#step-1-prepare-a-way-back-in).
+If you can't reach Home Assistant in the browser or app, for example because your CA expired, remove the CA setting directly on the Home Assistant host. This edits an internal Home Assistant file, so use it only as a last resort. Home Assistant stores these HTTP settings itself, so editing `configuration.yaml` doesn't change them. Our support team can point you to these steps, but can't do them for you.
+
+1. From another computer, connect to the Home Assistant host over SSH or Samba, as set up in [Step 1](#step-1-prepare-a-way-back-in).
 2. Make a backup copy of the file `/config/.storage/http`:
+   - **SSH:** run this command:
 
-   ```bash
-   cp /config/.storage/http /config/http.backup
-   ```
+     ```bash
+     cp /config/.storage/http /config/http.backup
+     ```
 
-3. Open `/config/.storage/http` in a text editor. The file is in JSON format.
+   - **Samba:** open the `config` share, then the `.storage` folder, and copy the `http` file to your computer. If you don't see the folder, show hidden files in your file manager.
+3. Open the original `http` file in a text editor. The file is in JSON format.
 4. Under `data` > `stable`, remove the `ssl_peer_certificate` line. If it was the last entry in that block, also remove the comma at the end of the line before it, so the JSON stays valid.
 5. Save the file and restart Home Assistant:
+   - **SSH:** run this command:
 
-   ```bash
-   ha core restart
-   ```
+     ```bash
+     ha core restart
+     ```
+
+   - **Samba:** restart the device that runs Home Assistant.
 
 After the restart, you can reach Home Assistant without a client certificate. To use client certificates again, start from Step 2 with a new CA and new device certificates.
 
