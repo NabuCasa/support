@@ -24,6 +24,7 @@ Every system running Home Assistant 2026.12.1 or older is affected. What you nee
 1. Open Home Assistant on your local network.
 2. [Make and download a backup](https://my.home-assistant.io/redirect/backup/).
 3. [Update Home Assistant](https://www.home-assistant.io/common-tasks/general/updating/).
+   - If 2026.12.2 or later isn't offered, check for updates manually. See "I don't see any updates" in [General troubleshooting](https://www.home-assistant.io/docs/troubleshooting_general/#i-dont-see-any-updates).
 
 ### Option 2 (only as a last resort): Update remotely
 
@@ -31,6 +32,7 @@ Every system running Home Assistant 2026.12.1 or older is affected. What you nee
 2. To re-enable remote access, follow the banner at the top of the page.
    - Remote access can take up to 15 minutes to reconnect.
 3. Open Home Assistant remotely and [update it](https://www.home-assistant.io/common-tasks/general/updating/) right away.
+   - If 2026.12.2 or later isn't offered, check for updates manually. See "I don't see any updates" in [General troubleshooting](https://www.home-assistant.io/docs/troubleshooting_general/#i-dont-see-any-updates).
 
 {% callout "note" %}
 
