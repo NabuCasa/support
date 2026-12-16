@@ -35,7 +35,7 @@ When a device's certificate expires, that device loses remote access until you c
 - **Amazon Alexa, Google Assistant, and other Home Assistant Link features:** work as before. The setting only applies to remote access.
 - **Webhooks:** Most keep working.
   - Webhooks you create in the automation editor use a `hooks.nabu.casa` address and keep working.
-  - Integrations that receive webhooks, such as Twilio and IFTTT, keep working. Some, especially from the Marketplace, may not.
+  - Most integrations that receive webhooks, such as Twilio and IFTTT, keep working. Some, especially from the Marketplace, may not.
   - The Home Assistant app keeps sending updates as before.
   - Webhooks sent to your remote access URL (a `ui.nabu.casa` address or your custom domain) stop working.
 - **Your local address:** works as before, without a certificate. If Home Assistant serves HTTPS itself (**SSL certificate path** is set), setting the **SSL peer certificate path** makes local connections require a client certificate too.
