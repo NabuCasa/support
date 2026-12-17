@@ -135,7 +135,7 @@
 {% image "/static/img/green/getting_started_04.png" "Home Assistant user interface on a screen" %}
 {% stepContent %}
 
-1. Initial startup takes a few minutes, depending on your internet connection. Home Assistant comes preinstalled, so there is no "Preparing Home Assistant" page: the address below doesn't respond for about 3 to 4 minutes, then onboarding opens directly. Don't remove power in the meantime.
+1. The first startup takes a few minutes. Keep the device powered on, and wait before you open Home Assistant. Its address doesn't load until startup finishes.
 
 2. Install the app.
 
