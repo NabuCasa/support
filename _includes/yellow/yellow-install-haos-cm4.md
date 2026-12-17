@@ -6,7 +6,7 @@
 {% stepContent %}
 
 - Install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/).
-  - **Info**: If your platform doesn't support the Raspberry Pi Imager, you can use another imager (e.g. balenaEtcher) and flash the Home Assistant OS Installer for Yellow directly from [GitHub releases](https://github.com/NabuCasa/yellow-buildroot/releases).
+  - **Info**: If your platform doesn't support the Raspberry Pi Imager, you can use another imager (e.g. balenaEtcher) and flash the Home Assistant OS Installer for Yellow directly from [GitHub releases](https://github.com/NabuCasa/buildroot-installer/releases/latest) (the `yellow_installer` file).
   - **Important**: If you are using a Raspberry Pi Compute Module&nbsp;4 (CM4) that already has software on it, this procedure does not work. Ignore this and the following steps.
     - Instead, follow the procedure [Option 2: Reinstall Home Assistant OS using rpiboot](/hc/en-us/articles/25484982657309).
     - The reason is that by default, the CM4 tries to boot from the internal eMMC before booting from the USB flash drive.
@@ -135,7 +135,7 @@
 {% image "/static/img/green/getting_started_04.png" "Home Assistant user interface on a screen" %}
 {% stepContent %}
 
-1. Initial startup may take a while, depending on your internet connection.
+1. The first startup takes a few minutes. Keep the device powered on, and wait before you open Home Assistant. Its address doesn't load until startup finishes.
 
 2. Install the app.
 
