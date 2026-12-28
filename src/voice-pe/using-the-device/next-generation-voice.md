@@ -52,13 +52,11 @@ A device whose wake words aren't verified keeps working as before, without the s
 {% step "Updating the firmware" %}
 {% stepContent %}
 
-Next-generation voice needs firmware 26.11.0 or later. Version 26.12.0 is a stable release, so you don't need the beta firmware.
+Next-generation voice needs firmware 26.11.0 or later.
 
 1. Under **Configuration**, select the firmware update entity.
    - It's listed with the name of your device, because it has no name of its own. Its state is **Up-to-date** or **Update available**.
 2. Check the installed version. If it's older than 26.11.0, select **Update**.
-
-If you turned on the **Beta firmware** switch only to try next-generation voice, you can turn it off again.
 
 {% endstepContent %}
 {% endstep %}
