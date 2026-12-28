@@ -3,7 +3,7 @@ zendesk:
   article_id: 41186489737629
   name: Trying next-generation voice on Home Assistant Voice Preview Edition
   position: 100
-  labels: voice pe, operation, using the device, next-generation voice, labs, wake word, beta firmware
+  labels: voice pe, operation, using the device, next-generation voice, labs, wake word, firmware
 ---
 
 Next-generation voice gives Home Assistant a second opinion on what Home Assistant Voice Preview Edition hears. It's a preview feature in Home Assistant Labs, so how it works may change as development continues.
@@ -23,7 +23,7 @@ Next-generation voice also changes how you talk to the device:
 
 - Home Assistant 2026.12 or later
 - Home Assistant Voice Preview Edition set up and running in Home Assistant
-- Beta firmware 26.11.0 or later on the device. To install it, follow the [Installing the beta firmware](#to-turn-on-next-generation-voice) step.
+- Firmware 26.11.0 or later on the device. To update it, follow the [Updating the firmware](#to-turn-on-next-generation-voice) step.
 - A wake word that next-generation voice can verify. Refer to [Supported wake words](#supported-wake-words).
 
 {% endstepContent %}
@@ -49,19 +49,14 @@ A device whose wake words aren't verified keeps working as before, without the s
 {% endstepContent %}
 {% endstep %}
 
-{% step "Installing the beta firmware" %}
-{% image "/static/img/voice-pe/voice_beta_firmware_switch.png" "Configuration section of the device page with the Beta firmware switch turned on, below the firmware update entity, which shows Up-to-date" %}
+{% step "Updating the firmware" %}
 {% stepContent %}
 
-Next-generation voice needs beta firmware 26.11.0 or later.
+Next-generation voice needs firmware 26.11.0 or later.
 
-1. Under **Configuration**, enable the **Beta firmware** switch. It's disabled by default. To enable it, refer to [Disabling or enabling an entity](https://www.home-assistant.io/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-   - The switch has a test tube icon.
-2. Turn on the **Beta firmware** switch.
-   - **Result**: After a moment, the firmware update entity of the device offers the beta firmware.
-3. Under **Configuration**, select the firmware update entity.
+1. Under **Configuration**, select the firmware update entity.
    - It's listed with the name of your device, because it has no name of its own. Its state is **Up-to-date** or **Update available**.
-4. Select **Update**.
+2. Check the installed version. If it's older than 26.11.0, select **Update**.
 
 {% endstepContent %}
 {% endstep %}
@@ -88,7 +83,7 @@ The first time it starts, the Voice Support app downloads a speech model of abou
    - **Home Assistant OS**: Home Assistant removes the Voice support integration. It backs up the Voice Support app it installed, then uninstalls it.
    - **Home Assistant Container**, or if you installed the app yourself: Home Assistant leaves the app in place. Remove the integration, then uninstall the app or stop its container.
 
-Turn off next-generation voice before you go back to the stable firmware. With the stable firmware and next-generation voice turned on, commands become slow and less reliable. To go back to the stable firmware, refer to [Updating Home Assistant Voice Preview Edition](/hc/en-us/articles/25800097313053).
+Turn off next-generation voice before you install firmware older than 26.11.0. With older firmware and next-generation voice turned on, commands become slow and less reliable.
 
 ## Troubleshooting
 
