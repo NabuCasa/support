@@ -6,7 +6,7 @@ zendesk:
   labels: green, troubleshooting
 ---
 
-The reset procedure clears the data disk on your device. Unless you created a backup, you will lose all data and configuration settings.
+The reset procedure replaces everything on the internal storage of your device, including the operating system. Unless you created a backup, you will lose all data and configuration settings.
 
 Performing a factory reset of your device is an extreme measure that should not usually be required and should be done with caution.
 
@@ -47,10 +47,11 @@ Perform this procedure if you want to perform a factory reset on your device.
 
 **Risk of losing your configuration**
 
-This process clears the data disk on your Green. Unless you [create a backup](https://www.home-assistant.io/common-tasks/general/#backups), you will lose all data and configuration settings.
+This process replaces everything on the internal storage of your Green. Unless you [create a backup](https://www.home-assistant.io/common-tasks/general/#backups), you will lose all data and configuration settings.
 
-- A device reset wipes the data partition of your device. It removes all user data as well as Home Assistant Core, Supervisor, and any installed apps. The Home Assistant Operating System stays on the system.
-- Once a device wipe is initiated, the data partition is marked as to be cleared on boot. Then, the system reinstalls the latest version of all Home Assistant components.
+- It removes all user data as well as Home Assistant Core, Supervisor, any installed apps, and the Home Assistant Operating System.
+- The installer on the SD card downloads the latest stable version of the Home Assistant Operating System and writes it to the internal storage. Home Assistant Core and Supervisor are installed again as part of this process.
+- If you moved the data disk to an external USB drive, the reset doesn't erase that drive. Home Assistant starts fresh on the internal storage and no longer uses the drive, so create a backup in this case too.
 - To avoid losing data and configuration settings, [create a backup](https://www.home-assistant.io/common-tasks/general/#backups) and [define a backup location](https://www.home-assistant.io/common-tasks/general/#defining-backup-locations) outside of your Home Assistant.
 
 {% endhazard %}
